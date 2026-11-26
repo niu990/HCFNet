@@ -24,7 +24,7 @@ parser.add_argument('--decay_epoch', type=int, default=60)
 parser.add_argument('--gpu_id', type=str, default='0')
 parser.add_argument('--exp_name', type=str, default='HCFNet_Final')
 
-# 将所有 mi_ 前缀更正为 align_
+
 parser.add_argument('--lambda_align', type=float, default=0.1,
                     help='Alignment loss global weight (default: 0.1, set 0 to disable)')
 parser.add_argument('--align_tau', type=float, default=0.15,
@@ -37,10 +37,10 @@ parser.add_argument('--shift_large', type=int, default=8,
                     help='large shift for Alignment loss negative sample')
 
 # Data path
-parser.add_argument('--rgb_root', type=str, default='./Dataset/train/RGB/')
-parser.add_argument('--gt_root', type=str, default='./Dataset/train/GT/')
-parser.add_argument('--depth_root', type=str, default='./Dataset/train/depth/')
-parser.add_argument('--pdepth_root', type=str, default='./Dataset/train/Depth_pseudo/')
+parser.add_argument('--rgb_root', type=str, default=' ')
+parser.add_argument('--gt_root', type=str, default=' ')
+parser.add_argument('--depth_root', type=str, default=' ')
+parser.add_argument('--pdepth_root', type=str, default=' ')
 
 opt = parser.parse_args()
 os.environ["CUDA_VISIBLE_DEVICES"] = opt.gpu_id
@@ -112,10 +112,10 @@ def train(train_loader, model, align_loss_fn, optimizer, scaler, epoch, total_st
 
 def validate(model, epoch, writer, save_path):
     test_loader = test_dataset(
-        './Dataset/val/NJU2K/RGB/',
-        './Dataset/val/NJU2K/GT/',
-        './Dataset/val/NJU2K/depth/',
-        './Dataset/val/NJU2K/Depth_pseudo/',
+        ' ',
+        ' ',
+        ' ',
+        ' ',
         opt.trainsize
     )
 
